@@ -92,5 +92,6 @@ function r(){const eu=$("eu").value,c=+$("cmc").value||0;const t=Calc.impozit({c
 $("o1").textContent=t.min===t.max?f(t.min):t.min.toLocaleString("ro-RO")+"–"+f(t.max);
 $("o2").textContent=eu==="electric"?"Sumă fixă pentru mașinile 100% electrice.":"Minimul din Codul fiscal: "+f(t.baza)+(t.cunoscut?(t.majorare?" · majorare locală +"+String(t.majorare).replace(".",",")+"%":" · fără majorare locală"):" · majorare neverificată pentru această capacitate");}
 $("co").addEventListener("input",r);$("co").addEventListener("change",r);r()})();</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15998a3c54eb44949d6c06341c9df3aa"}'></script>
 </body>
 </html>
