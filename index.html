@@ -30,8 +30,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "RoboAsig", "url": "https://roboasig.online/", "inLanguage": "ro"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ce asigurări auto sunt obligatorii în România?", "acceptedAnswer": {"@type": "Answer", "text": "Doar RCA, asigurarea de răspundere civilă auto, care plătește pagubele produse altora. Orice vehicul înmatriculat, inclusiv o remorcă, trebuie să aibă RCA valabil. CASCO, care îți acoperă propria mașină, este opțională."}}, {"@type": "Question", "name": "De ce nu cereți numărul de înmatriculare sau CNP-ul?", "acceptedAnswer": {"@type": "Answer", "text": "Pentru că nu vindem polițe și nu avem nevoie de ele. Calculul rulează în browserul tău și nu trimitem nicăieri ce completezi. Pentru o ofertă fermă, brokerul sau asigurătorul îți va cere datele complete."}}, {"@type": "Question", "name": "Prețul RCA afișat e cel pe care îl voi plăti?", "acceptedAnswer": {"@type": "Answer", "text": "Nu neapărat. Tariful de referință ASF este un reper statistic calculat din daunele din piață. Asigurătorii pot vinde sub sau peste el. De aceea arătăm și un interval."}}, {"@type": "Question", "name": "Unde găsesc puterea, capacitatea cilindrică și norma Euro?", "acceptedAnswer": {"@type": "Answer", "text": "În certificatul de înmatriculare (talon): puterea la P.2 (în kW), capacitatea cilindrică la P.1, iar norma de poluare la V.9."}}, {"@type": "Question", "name": "Ce înseamnă clasa bonus-malus?", "acceptedAnswer": {"@type": "Answer", "text": "Este istoricul tău de daune. B0 este clasa de start; fiecare an fără daune te urcă spre B8 (reducere de până la aproximativ 50%), iar daunele te coboară spre M8 (până la +80%). Clasa o poți afla gratuit pe site-ul ASF."}}, {"@type": "Question", "name": "Ce fac dacă primesc oferte RCA foarte scumpe?", "acceptedAnswer": {"@type": "Answer", "text": "Dacă primești cel puțin 3 oferte cu peste 36% mai mari decât tariful de referință ASF, ești considerat „asigurat cu risc ridicat” și te poți adresa Biroului Asigurătorilor de Autovehicule din România (BAAR)."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://roboasig.online/#org","name":"RoboAsig","url":"https://roboasig.online/","logo":{"@type":"ImageObject","url":"https://roboasig.online/icon-512.png","width":512,"height":512}},{"@type":"WebSite","@id":"https://roboasig.online/#website","name":"RoboAsig","url":"https://roboasig.online/","publisher":{"@id":"https://roboasig.online/#org"},"inLanguage":"ro-RO"}]}</script>
+<link rel="stylesheet" href="home.css?v=1">
 </head>
-<body>
+<body class="home">
 <header class="top"><div class="wrap">
   <a class="logo" href="/"><img src="img/logo.svg" alt="" width="30" height="30"><span>Robo<b>Asig</b></span></a>
   <nav class="main" aria-label="Meniu principal">
@@ -43,158 +44,87 @@
   </nav>
 </div></header>
 
-<section class="hero"><div class="wrap">
-  <div>
-    <h1>Cât te costă <span>mașina pe an?</span></h1>
-    <p class="sub">Calculator pentru asigurarea mașinii și taxe: RCA, impozit, rovinietă, ITP și CASCO într-un singur calcul. Fără număr de înmatriculare, fără CNP, fără e-mail.</p>
-    <ul class="trust"><li>Fără date personale</li><li>Tarife ASF mai 2026</li><li>Impozit 2026 pe normă Euro</li><li>Rovinietă de la 1 oct. 2026</li></ul>
-  </div>
-  <div class="art"><img src="img/hero.svg" alt="Ilustrație: mașină, scut de asigurare și costul anual estimat" width="460" height="340" fetchpriority="high"></div>
-</div></section>
+<main>
+  <section class="h3x"><div class="wrap">
+    <p class="eyb">Calculator gratuit · tarife ASF 2026</p>
+    <h1>Asigurare auto și taxe. <span>Un singur număr.</span></h1>
+    <p>RCA, impozit, rovinietă, ITP și CASCO pentru mașina ta, în câteva secunde. Fără număr de înmatriculare, CNP sau e-mail.</p>
 
-<main class="wrap">
-  <div class="grid">
-    <form class="card" id="f" onsubmit="return false">
-      <h2>Mașina și șoferul</h2>
-      <div class="form">
-        <div class="full">
-          <label>Pe cine e mașina?</label>
-          <div class="seg">
-            <input type="radio" name="proprietar" id="p1" value="pf" checked><label for="p1">Persoană fizică</label>
-            <input type="radio" name="proprietar" id="p2" value="pj"><label for="p2">Firmă (SRL)</label>
+    <div class="cx" style="text-align:left">
+      <form id="f" onsubmit="return false">
+        <div class="f5">
+          <div><label for="varsta">Proprietar</label>
+            <select id="varsta">
+              <option value="le30">Până în 30 de ani</option>
+              <option value="a31" selected>31–40 de ani</option>
+              <option value="a41">41–50 de ani</option>
+              <option value="a51">51–60 de ani</option>
+              <option value="a61">Peste 60 de ani</option>
+              <option value="pj">Firmă (SRL/PFA)</option>
+            </select></div>
+          <div><label for="judet">Județ</label><select id="judet"><option value="">Nu știu / altă localitate</option><option value="AB">Alba · Alba Iulia</option><option value="AR">Arad</option><option value="AG">Argeș · Pitești</option><option value="BC">Bacău</option><option value="BH">Bihor · Oradea</option><option value="BN">Bistrița-Năsăud · Bistrița</option><option value="BT">Botoșani</option><option value="BR">Brăila</option><option value="BV">Brașov</option><option value="B">București</option><option value="BZ">Buzău</option><option value="CL">Călărași</option><option value="CS">Caraș-Severin · Reșița</option><option value="CJ">Cluj · Cluj-Napoca</option><option value="CT">Constanța</option><option value="CV">Covasna · Sfântu Gheorghe</option><option value="DB">Dâmbovița · Târgoviște</option><option value="DJ">Dolj · Craiova</option><option value="GL">Galați</option><option value="GR">Giurgiu</option><option value="GJ">Gorj · Târgu Jiu</option><option value="HR">Harghita · Miercurea Ciuc</option><option value="HD">Hunedoara · Deva</option><option value="IL">Ialomița · Slobozia</option><option value="IS">Iași</option><option value="IF">Ilfov · Buftea</option><option value="MM">Maramureș · Baia Mare</option><option value="MH">Mehedinți · Drobeta-Turnu Severin</option><option value="MS">Mureș · Târgu Mureș</option><option value="NT">Neamț · Piatra Neamț</option><option value="OT">Olt · Slatina</option><option value="PH">Prahova · Ploiești</option><option value="SJ">Sălaj · Zalău</option><option value="SM">Satu Mare</option><option value="SB">Sibiu</option><option value="SV">Suceava</option><option value="TR">Teleorman · Alexandria</option><option value="TM">Timiș · Timișoara</option><option value="TL">Tulcea</option><option value="VL">Vâlcea · Râmnicu Vâlcea</option><option value="VS">Vaslui</option><option value="VN">Vrancea · Focșani</option></select></div>
+          <div><label for="putere">Putere (talon P.2)</label><div class="kw"><input type="number" id="putere" value="90" min="1" max="1500" inputmode="numeric"><select id="unit" aria-label="Unitate"><option value="cp" selected>CP</option><option value="kw">kW</option></select></div></div>
+          <div><label for="cmc">Cilindree (cmc)</label><input type="number" id="cmc" value="1461" min="0" max="9000" inputmode="numeric"></div>
+          <div><label for="euro">Normă Euro</label>
+            <select id="euro">
+              <option value="e6" selected>Euro 6</option><option value="e5">Euro 5</option><option value="e4">Euro 4</option><option value="e3">Euro 3 sau mai veche</option><option value="hibrid">Hibrid</option><option value="electric">Electric</option>
+            </select></div>
+        </div>
+        <details class="more"><summary>Mai multe opțiuni</summary>
+          <div class="f4">
+            <div><label for="vechime">Vechime (ani)</label><input type="number" id="vechime" value="6" min="0" max="60" inputmode="numeric"></div>
+            <div><label for="bm">Bonus-malus</label><select id="bm"><option>B8</option><option>B7</option><option>B6</option><option>B5</option><option>B4</option><option>B3</option><option>B2</option><option>B1</option><option selected>B0</option><option>M1</option><option>M2</option><option>M3</option><option>M4</option><option>M5</option><option>M6</option><option>M7</option><option>M8</option></select></div>
+            <div id="wMaj"><label for="maj">Majorare primărie</label><select id="maj"><option value="" selected>Nu știu (0–50%)</option><option value="0">Fără</option><option value="25">+25%</option><option value="50">+50%</option><option value="100">+100%</option></select></div>
+            <div><label class="tog"><input type="checkbox" id="cuCasco"> Include CASCO</label></div>
+            <div id="wValoare" hidden><label for="valoare">Valoare mașină (lei)</label><input type="number" id="valoare" value="60000" min="0" step="1000" inputmode="numeric"></div>
           </div>
+        </details>
+      </form>
+
+      <div class="rx" id="rezultat" aria-live="polite">
+        <div class="top">
+          <div><p class="lbl">Costul mașinii pe an</p><div class="big" id="oTotal">—</div></div>
+          <div class="meta" id="oInterval"></div>
         </div>
-        <div id="wVarsta">
-          <label for="varsta">Vârsta proprietarului</label>
-          <select id="varsta">
-            <option value="le30">Până în 30 de ani</option>
-            <option value="a31" selected>31–40 de ani</option>
-            <option value="a41">41–50 de ani</option>
-            <option value="a51">51–60 de ani</option>
-            <option value="a61">Peste 60 de ani</option>
-          </select>
+        <div class="bar" id="oBar"></div>
+        <ul class="leg" id="oRows"></ul>
+        <div class="act">
+          <a class="go" id="cta" href="https://l.profitshare.ro/l/17779580" target="_blank" rel="sponsored nofollow noopener">Compară oferte RCA reale</a>
+          <a class="ln" href="metodologie.html">Cum calculăm</a>
         </div>
-        <div>
-          <label for="judet">Județul de înmatriculare <span class="hint">(reședința)</span></label>
-          <select id="judet"><option value="">Nu știu / altă localitate</option><option value="AB">Alba · Alba Iulia</option><option value="AR">Arad</option><option value="AG">Argeș · Pitești</option><option value="BC">Bacău</option><option value="BH">Bihor · Oradea</option><option value="BN">Bistrița-Năsăud · Bistrița</option><option value="BT">Botoșani</option><option value="BR">Brăila</option><option value="BV">Brașov</option><option value="B">București</option><option value="BZ">Buzău</option><option value="CL">Călărași</option><option value="CS">Caraș-Severin · Reșița</option><option value="CJ">Cluj · Cluj-Napoca</option><option value="CT">Constanța</option><option value="CV">Covasna · Sfântu Gheorghe</option><option value="DB">Dâmbovița · Târgoviște</option><option value="DJ">Dolj · Craiova</option><option value="GL">Galați</option><option value="GR">Giurgiu</option><option value="GJ">Gorj · Târgu Jiu</option><option value="HR">Harghita · Miercurea Ciuc</option><option value="HD">Hunedoara · Deva</option><option value="IL">Ialomița · Slobozia</option><option value="IS">Iași</option><option value="IF">Ilfov · Buftea</option><option value="MM">Maramureș · Baia Mare</option><option value="MH">Mehedinți · Drobeta-Turnu Severin</option><option value="MS">Mureș · Târgu Mureș</option><option value="NT">Neamț · Piatra Neamț</option><option value="OT">Olt · Slatina</option><option value="PH">Prahova · Ploiești</option><option value="SJ">Sălaj · Zalău</option><option value="SM">Satu Mare</option><option value="SB">Sibiu</option><option value="SV">Suceava</option><option value="TR">Teleorman · Alexandria</option><option value="TM">Timiș · Timișoara</option><option value="TL">Tulcea</option><option value="VL">Vâlcea · Râmnicu Vâlcea</option><option value="VS">Vaslui</option><option value="VN">Vrancea · Focșani</option></select>
-        </div>
-        <div>
-          <label for="putere">Putere motor <span class="hint">(talon, P.2)</span></label>
-          <input type="number" id="putere" value="90" min="1" max="1500" inputmode="numeric">
-        </div>
-        <div>
-          <label for="unit">Unitate</label>
-          <div class="seg">
-            <input type="radio" name="unit" id="u1" value="cp" checked><label for="u1">CP</label>
-            <input type="radio" name="unit" id="u2" value="kw"><label for="u2">kW</label>
-          </div>
-        </div>
-        <div>
-          <label for="cmc">Capacitate cilindrică <span class="hint">(cmc)</span></label>
-          <input type="number" id="cmc" value="1461" min="0" max="9000" inputmode="numeric">
-        </div>
-        <div>
-          <label for="euro">Normă de poluare <span class="hint">(talon, V.9)</span></label>
-          <select id="euro">
-            <option value="e6" selected>Euro 6</option>
-            <option value="e5">Euro 5</option>
-            <option value="e4">Euro 4</option>
-            <option value="e3">Euro 3 sau mai veche</option>
-            <option value="hibrid">Hibrid (peste 50 g CO₂/km)</option>
-            <option value="electric">Electric</option>
-          </select>
-        </div>
-        <div>
-          <label for="vechime">Vechimea mașinii <span class="hint">(ani)</span></label>
-          <input type="number" id="vechime" value="6" min="0" max="60" inputmode="numeric">
-        </div>
-        <div>
-          <label for="bm">Clasa bonus-malus <span class="hint">(dacă nu știi, B0)</span></label>
-          <select id="bm">
-            <option>B8</option><option>B7</option><option>B6</option><option>B5</option><option>B4</option><option>B3</option><option>B2</option><option>B1</option>
-            <option selected>B0</option>
-            <option>M1</option><option>M2</option><option>M3</option><option>M4</option><option>M5</option><option>M6</option><option>M7</option><option>M8</option>
-          </select>
-        </div>
-        <div class="full" id="wMaj">
-          <label for="maj">Majorarea impozitului decisă de primăria ta</label>
-          <select id="maj">
-            <option value="" selected>Nu știu (arată interval 0–50%)</option>
-            <option value="0">Fără majorare</option>
-            <option value="25">+25%</option>
-            <option value="50">+50%</option>
-            <option value="100">+100%</option>
-          </select>
-        </div>
-        <div class="full">
-          <label class="check"><input type="checkbox" id="cuCasco"> Vreau să includ și CASCO</label>
-        </div>
-        <div class="full" id="wValoare" hidden>
-          <label for="valoare">Valoarea actuală a mașinii <span class="hint">(lei; 1 € ≈ 5 lei)</span></label>
-          <input type="number" id="valoare" value="60000" min="0" step="1000" inputmode="numeric">
-        </div>
+        <details class="scx"><summary>Ce s-ar schimba dacă…</summary><ul id="oScen"></ul></details>
+        <p class="fine">Estimare orientativă, nu ofertă. RCA după tarifele de referință ASF (reper statistic); prețul real depinde de asigurător și de istoricul tău. Butonul duce la Pint.ro, broker autorizat: dacă încheii o poliță, putem primi un comision, fără cost pentru tine.</p>
       </div>
-    </form>
-
-    <div class="card result" id="rezultat" aria-live="polite">
-      <h2>Estimarea ta</h2>
-      <div class="big" id="oTotal">—</div>
-      <div class="sub" id="oInterval"></div>
-      <div class="rows" id="oRows"></div>
-      <div class="scen"><h3>Ce s-ar schimba dacă…</h3><ul id="oScen"></ul></div>
-      <a class="cta" id="cta" href="https://l.profitshare.ro/l/17779580" target="_blank" rel="sponsored nofollow noopener">Vezi oferte RCA reale pe Pint.ro →</a>
-      <p class="disc" style="margin-top:6px">Link de afiliere către Pint.ro, broker de asigurări. Dacă încheii o poliță, putem primi un comision, fără cost suplimentar pentru tine.</p>
-      <p class="disc">Estimare orientativă, nu ofertă de asigurare. RCA se bazează pe tarifele de referință ASF (reper statistic, nu preț de piață); prețul real depinde de asigurător și de istoricul tău. <a href="metodologie.html">Cum calculăm</a>.</p>
     </div>
-  </div>
+    <ul class="tl"><li>Fără date personale</li><li>Tarife ASF mai 2026</li><li>Impozit 2026 pe normă Euro</li><li>Rovinietă de la 1 oct. 2026</li></ul>
+  </div></section>
 
-  <div class="adwrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3913582839475889" data-ad-slot="6605017234" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+  <div class="wrap">
+    <div class="adwrap"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3913582839475889" data-ad-slot="6605017234" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
-  <section class="block">
-    <h2>Calculează doar ce te interesează</h2>
-    <div class="calc3">
-      <a href="calculator-rca.html"><img src="img/rca.svg" alt="" width="44" height="44"><b>Calculator RCA</b><span>Tariful ASF pe vârstă, zonă, putere și bonus-malus.</span></a>
-      <a href="calculator-impozit-auto.html"><img src="img/impozit.svg" alt="" width="44" height="44"><b>Calculator impozit auto</b><span>Pe cilindree, normă Euro și majorarea primăriei.</span></a>
-      <a href="calculator-rovinieta.html"><img src="img/rovinieta.svg" alt="" width="44" height="44"><b>Calculator rovinietă</b><span>Prețul pe 12 luni după norma de poluare.</span></a>
+    <section class="s3"><h2>Calculatoare</h2>
+    <div class="tiles">
+      <a href="calculator-rca.html"><b>Calculator RCA</b><span>Tariful ASF pe vârstă, zonă, putere și bonus-malus.</span></a>
+      <a href="calculator-impozit-auto.html"><b>Impozit auto</b><span>Pe cilindree, normă Euro și majorarea primăriei.</span></a>
+      <a href="calculator-rovinieta.html"><b>Rovinietă</b><span>Prețul pe 12 luni după norma de poluare.</span></a>
     </div>
-  </section>
+    </section>
 
-  <section class="block">
-    <h2>Scenarii pe care le întreabă toată lumea</h2>
-    <div class="cards3">
-      <a href="rca-sub-30-de-ani.html"><div class="card"><img src="img/sub30.svg" alt="" width="48" height="48"><div><h3>Am sub 30 de ani. Cât mai plătesc?</h3><p>Diferența dintre 30 și 31 de ani, pe fiecare putere de motor, în București și în restul țării.</p></div></div></a>
-      <a href="masina-pe-pfa-sau-persoana-fizica.html"><div class="card"><img src="img/pfa.svg" alt="" width="48" height="48"><div><h3>Pun mașina pe PFA sau pe firmă?</h3><p>Ce se schimbă la RCA, ce cheltuieli se pot deduce și capcana contractului de comodat.</p></div></div></a>
-      <a href="cat-costa-rca-2026.html"><div class="card"><img src="img/rca.svg" alt="" width="48" height="48"><div><h3>Cât costă RCA în 2026?</h3><p>Tabelul complet ASF pe vârstă, putere și zonă, pentru persoane fizice și firme.</p></div></div></a>
-      <a href="impozit-auto-2026.html"><div class="card"><img src="img/impozit.svg" alt="" width="48" height="48"><div><h3>Impozit auto 2026</h3><p>Tabelul pe cilindree și normă Euro, cu exemple pentru mașini populare.</p></div></div></a>
-      <a href="rovinieta-2026.html"><div class="card"><img src="img/rovinieta.svg" alt="" width="48" height="48"><div><h3>Rovinieta 2026</h3><p>Prețurile noi de la 1 octombrie, pe normă de poluare.</p></div></div></a>
-      <a href="bonus-malus-rca.html"><div class="card"><img src="img/bonus.svg" alt="" width="48" height="48"><div><h3>Bonus-malus RCA</h3><p>Cum îți scade sau îți crește prețul clasa B/M.</p></div></div></a>
-    </div>
-  </section>
+    <section class="s3"><h2>Ghiduri despre asigurarea mașinii</h2>
+    <ul class="gl"><li><a href="rca-sub-30-de-ani.html">Am sub 30 de ani. Cât mai plătesc?</a></li><li><a href="masina-pe-pfa-sau-persoana-fizica.html">Pun mașina pe PFA sau pe firmă?</a></li><li><a href="cat-costa-rca-2026.html">Cât costă RCA în 2026?</a></li><li><a href="impozit-auto-2026.html">Impozit auto 2026</a></li><li><a href="rovinieta-2026.html">Rovinieta 2026</a></li><li><a href="bonus-malus-rca.html">Bonus-malus RCA</a></li><li><a href="asigurare-auto-2026.html">Asigurare auto 2026: ce îți trebuie</a></li><li><a href="cat-costa-itp-2026.html">Cât costă ITP în 2026</a></li><li><a href="asigurare-remorca-750-kg.html">Asigurare remorcă 750 kg</a></li><li><a href="calculator-rca.html">Calculator asigurare RCA</a></li><li><a href="glosar-auto.html">Glosar asigurări auto</a></li><li><a href="masina-in-leasing-cine-plateste-rca-si-impozitul.html">Mașina în leasing: cine plătește RCA</a></li><li><a href="anvelope-de-iarna-2026.html">Anvelope de iarnă 2026</a></li></ul>
+    </section>
 
-  <section class="block">
-    <h2>Ghiduri despre asigurarea mașinii</h2>
-    <div class="cards3">
-      <a href="asigurare-auto-2026.html"><div class="card"><img src="img/rca.svg" alt="" width="48" height="48"><div><h3>Asigurare auto 2026: ce îți trebuie</h3><p>Ce asigurare e obligatorie, ce e opțional și cât costă asigurarea mașinii pentru 6 profiluri reale.</p></div></div></a>
-      <a href="cat-costa-rca-2026.html"><div class="card"><img src="img/rca.svg" alt="" width="48" height="48"><div><h3>Prețuri RCA 2026: tabelul ASF</h3><p>Tarifele de referință pe vârstă, putere și zonă, pentru persoane fizice și firme.</p></div></div></a>
-      <a href="cat-costa-itp-2026.html"><div class="card"><img src="img/itp.svg" alt="" width="48" height="48"><div><h3>Cât costă ITP în 2026</h3><p>Prețul inspecției pe tip de mașină, termene și amenzi.</p></div></div></a>
-      <a href="asigurare-remorca-750-kg.html"><div class="card"><img src="img/rca.svg" alt="" width="48" height="48"><div><h3>Asigurare remorcă 750 kg</h3><p>RCA separat pentru remorcă, ITP, impozit și ce permis îți trebuie.</p></div></div></a>
-      <a href="calculator-rca.html"><div class="card"><img src="img/calc.svg" alt="" width="48" height="48"><div><h3>Calculator asigurare RCA</h3><p>Tariful de referință ASF pentru profilul tău, fără date personale.</p></div></div></a>
-      <a href="glosar-auto.html"><div class="card"><img src="img/stats.svg" alt="" width="48" height="48"><div><h3>Glosar asigurări auto</h3><p>Termenii din polițe și din talon, explicați pe scurt.</p></div></div></a>
-    </div>
-  </section>
-
-  <section class="block">
-    <h2>Întrebări frecvente</h2>
+    <section class="s3 fq"><h2>Întrebări frecvente</h2>
     <details><summary>Ce asigurări auto sunt obligatorii în România?</summary><p>Doar RCA, asigurarea de răspundere civilă auto, care plătește pagubele produse altora. Orice vehicul înmatriculat, inclusiv o remorcă, trebuie să aibă RCA valabil. CASCO, care îți acoperă propria mașină, este opțională. Detalii în ghidul <a href="asigurare-auto-2026.html">Asigurare auto 2026</a>.</p></details>
     <details><summary>De ce nu cereți numărul de înmatriculare sau CNP-ul?</summary><p>Pentru că nu vindem polițe și nu avem nevoie de ele. Calculul rulează în browserul tău și nu trimitem nicăieri ce completezi. Pentru o ofertă fermă, brokerul sau asigurătorul îți va cere datele complete.</p></details>
     <details><summary>Prețul RCA afișat e cel pe care îl voi plăti?</summary><p>Nu neapărat. Tariful de referință ASF este un reper statistic calculat din daunele din piață. Asigurătorii pot vinde sub sau peste el. De aceea arătăm și un interval.</p></details>
     <details><summary>Unde găsesc puterea, capacitatea cilindrică și norma Euro?</summary><p>În certificatul de înmatriculare (talon): puterea la P.2 (în kW), capacitatea cilindrică la P.1, iar norma de poluare la V.9.</p></details>
     <details><summary>Ce înseamnă clasa bonus-malus?</summary><p>Este istoricul tău de daune. B0 este clasa de start; fiecare an fără daune te urcă spre B8 (reducere de până la aproximativ 50%), iar daunele te coboară spre M8 (până la +80%). Clasa o poți afla gratuit pe site-ul ASF.</p></details>
     <details><summary>Ce fac dacă primesc oferte RCA foarte scumpe?</summary><p>Dacă primești cel puțin 3 oferte cu peste 36% mai mari decât tariful de referință ASF, ești considerat „asigurat cu risc ridicat” și te poți adresa Biroului Asigurătorilor de Autovehicule din România (BAAR).</p></details>
-  </section>
+    </section>
+  </div>
 </main>
 
-<div class="mbar" id="mbar" aria-hidden="true"><div><small>Estimarea ta</small><b id="mTot">—</b></div><a href="#rezultat">Vezi detalii</a></div>
 <footer><div class="wrap"><nav aria-label="Cele mai căutate" style="padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)"><p><b>Cele mai căutate:</b> <a href="cat-costa-itp-2026.html">Preț ITP 2026</a> · <a href="cat-costa-rca-2026.html">Tabel prețuri RCA 2026</a> · <a href="asigurare-auto-2026.html">Asigurare auto 2026</a> · <a href="asigurare-remorca-750-kg.html">Asigurare remorcă 750 kg</a> · <a href="calculator-rca.html">Calculator RCA</a> · <a href="impozit-auto-pe-judete.html">Impozit auto pe județe 2026</a> · <a href="calculator-impozit-auto.html">Calculator impozit auto</a> · <a href="rovinieta-2026.html">Rovinieta 2026</a> · <a href="calculator-rovinieta.html">Calculator rovinietă</a> · <a href="bonus-malus-rca.html">Bonus-malus RCA</a> · <a href="rca-sub-30-de-ani.html">RCA sub 30 de ani</a> · <a href="masina-pe-pfa-sau-persoana-fizica.html">Mașina pe PFA sau persoană fizică</a> · <a href="impozit-auto-2026.html">Impozit auto 2026</a></p><p><b>Impozit auto pe orașe:</b> <a href="impozit-auto-bucuresti.html">București</a> · <a href="impozit-auto-cluj-napoca.html">Cluj-Napoca</a> · <a href="impozit-auto-timisoara.html">Timișoara</a> · <a href="impozit-auto-iasi.html">Iași</a> · <a href="impozit-auto-constanta.html">Constanța</a> · <a href="impozit-auto-brasov.html">Brașov</a> · <a href="impozit-auto-craiova.html">Craiova</a> · <a href="impozit-auto-galati.html">Galați</a> · <a href="impozit-auto-ploiesti.html">Ploiești</a> · <a href="impozit-auto-oradea.html">Oradea</a></p></nav>
   <div class="fgrid">
     <div class="fbrand"><a class="logo" href="/"><img src="img/logo.svg" alt="" width="30" height="30"><span>Robo<b>Asig</b></span></a><p>Calculatorul care îți arată cât te costă mașina pe an, fără date personale.</p></div>
@@ -213,70 +143,58 @@
   const $ = id => document.getElementById(id);
   const fmt = n => n.toLocaleString("ro-RO") + " lei";
   const rng = (a,b) => a===b ? fmt(a) : a.toLocaleString("ro-RO") + "–" + fmt(b);
-  $("upd").textContent = DATA.actualizat;
+  if ($("upd")) $("upd").textContent = DATA.actualizat;
+  const COL = {rca:"#2f5bff", imp:"#7d97ff", rov:"#b3c3ff", itp:"#d6dfff", cas:"#34c759"};
 
   function citeste(){
-    const pr = document.querySelector('input[name=proprietar]:checked').value;
-    const unit = document.querySelector('input[name=unit]:checked').value;
-    const p = +$("putere").value || 0;
-    const maj = $("maj").value;
+    const v = $("varsta").value, pj = v === "pj";
+    const p = +$("putere").value || 0, maj = $("maj").value;
     return {
-      proprietar: pr, varsta: $("varsta").value, judet: $("judet").value, zona: Calc.zonaJudet($("judet").value),
-      kw: unit === "cp" ? Math.round(p * 0.7355) : p,
+      proprietar: pj ? "pj" : "pf", varsta: pj ? "a31" : v, judet: $("judet").value, zona: Calc.zonaJudet($("judet").value),
+      kw: $("unit").value === "cp" ? Math.round(p * 0.7355) : p,
       cmc: +$("cmc").value || 0, euro: $("euro").value, vechime: +$("vechime").value || 0,
       bm: $("bm").value, majorare: maj === "" ? null : +maj,
       cuCasco: $("cuCasco").checked, valoare: +$("valoare").value || 0
     };
   }
-
   function dif(a, b){ const d = a - b; return d === 0 ? "aceeași sumă" : (d > 0 ? '<span class="up">+' + fmt(d) + '</span>' : '<span class="down">−' + fmt(-d) + '</span>'); }
+  const mid = (a,b) => Math.round((a+b)/2);
 
   function ruleaza(){
     const o = citeste();
-    $("wVarsta").hidden = o.proprietar === "pj";
     $("wValoare").hidden = !o.cuCasco;
     $("wMaj").hidden = !!o.judet;
     const t = Calc.total(o);
-    $("oTotal").textContent = "≈ " + fmt(t.central) + " / an";
-    $("mTot").textContent = "≈ " + fmt(t.central) + " / an";
-    $("oInterval").textContent = "Interval realist: " + rng(t.min, t.max) + " · ≈ " + fmt(Math.round(t.central/12)) + " pe lună";
-    let rows = '<div class="row"><span>RCA <small>Referință ASF ' + t.rca.ref.toLocaleString("ro-RO") + ' lei (' + t.rca.banda + ')' + (o.bm !== "B0" ? ', ajustat pentru ' + o.bm : '') + '</small></span><span>' + rng(t.rca.min, t.rca.max) + '</span></div>';
-    const ti = t.impozit;
-    let notaImp = o.euro === "electric" ? "Electric: sumă fixă" : "Cod fiscal art. 470";
-    if (o.euro !== "electric" && ti.judet) notaImp = ti.judet[2] + ": " + (ti.cunoscut ? (ti.majorare ? "+" + String(ti.majorare).replace(".", ",") + "% (" + ti.judet[4] + ")" : "fără majorare (" + ti.judet[4] + ")") : "majorare neverificată, interval");
-    else if (o.euro !== "electric" && o.majorare === null) notaImp += ", fără/cu majorare locală";
-    rows += '<div class="row"><span>Impozit auto <small>' + notaImp + '</small></span><span>' + rng(ti.min, ti.max) + '</span></div>';
-    rows += '<div class="row"><span>Rovinietă 12 luni <small>Tarif de la 1 oct. 2026</small></span><span>' + fmt(t.rovinieta) + '</span></div>';
-    rows += '<div class="row"><span>ITP (pe an) <small>' + t.itp.nota + '</small></span><span>' + rng(t.itp.min, t.itp.max) + '</span></div>';
-    if (o.cuCasco) rows += '<div class="row"><span>CASCO <small>2,5–6% din valoarea mașinii (orientativ)</small></span><span>' + rng(t.casco.min, t.casco.max) + '</span></div>';
-    $("oRows").innerHTML = rows;
+    $("oTotal").innerHTML = fmt(t.central) + "<small>/ an</small>";
+    $("oInterval").innerHTML = "≈ " + fmt(Math.round(t.central/12)) + " pe lună<br>Interval realist: " + rng(t.min, t.max);
+    const parts = [
+      ["rca", "RCA", t.rca.ajustat, rng(t.rca.min, t.rca.max)],
+      ["imp", "Impozit", mid(t.impozit.min, t.impozit.max), rng(t.impozit.min, t.impozit.max)],
+      ["rov", "Rovinietă", t.rovinieta, fmt(t.rovinieta)],
+      ["itp", "ITP / an", mid(t.itp.min, t.itp.max), rng(t.itp.min, t.itp.max)]
+    ];
+    if (o.cuCasco) parts.push(["cas", "CASCO", mid(t.casco.min, t.casco.max), rng(t.casco.min, t.casco.max)]);
+    const sum = parts.reduce((a,p) => a + p[2], 0) || 1;
+    $("oBar").innerHTML = parts.map(p => '<i style="width:' + (p[2]/sum*100).toFixed(2) + '%;background:' + COL[p[0]] + '" title="' + p[1] + '"></i>').join("");
+    $("oRows").innerHTML = parts.map(p => '<li style="--c:' + COL[p[0]] + '">' + p[1] + '<b>' + p[3] + '</b></li>').join("");
 
-    const s = [];
-    const baza = t.rca.ajustat;
+    const s = [], baza = t.rca.ajustat;
     if (o.proprietar === "pf") {
       if (o.varsta === "le30") s.push("Ai avea peste 30 de ani: RCA " + dif(Calc.rca({...o, varsta:"a31"}).ajustat, baza));
       else s.push("Ai avea sub 30 de ani: RCA " + dif(Calc.rca({...o, varsta:"le30"}).ajustat, baza));
-      s.push("Mașina ar fi pe o firmă (SRL): RCA " + dif(Calc.rca({...o, proprietar:"pj"}).ajustat, baza));
+      s.push("Mașina ar fi pe o firmă: RCA " + dif(Calc.rca({...o, proprietar:"pj"}).ajustat, baza));
     } else {
       s.push("Mașina ar fi pe persoană fizică (31–40 ani): RCA " + dif(Calc.rca({...o, proprietar:"pf", varsta:"a31"}).ajustat, baza));
     }
     s.push(o.zona === "bif" ? "Ai înmatricula în afara Bucureștiului/Ilfov: RCA " + dif(Calc.rca({...o, zona:"rest"}).ajustat, baza)
                             : "Ai înmatricula în București/Ilfov: RCA " + dif(Calc.rca({...o, zona:"bif"}).ajustat, baza));
-    if (t.impozit.cunoscut && t.impozit.majorare > 0) s.push("Ai avea mașina într-un oraș fără majorare locală (ex. Cluj-Napoca, Iași): impozit " + dif(Calc.impozit({...o, judet:"CJ"}).min, t.impozit.min));
+    if (t.impozit.cunoscut && t.impozit.majorare > 0) s.push("Ai avea mașina într-un oraș fără majorare locală (ex. Cluj-Napoca): impozit " + dif(Calc.impozit({...o, judet:"CJ"}).min, t.impozit.min));
     if (o.bm === "B0") s.push("După 3 ani fără daune (aprox. B3): RCA " + dif(Calc.rca({...o, bm:"B3"}).ajustat, baza));
     $("oScen").innerHTML = s.map(x => "<li>" + x + "</li>").join("");
   }
-
-  document.getElementById("f").addEventListener("input", ruleaza);
-  document.getElementById("f").addEventListener("change", ruleaza);
+  $("f").addEventListener("input", ruleaza);
+  $("f").addEventListener("change", ruleaza);
   ruleaza();
-  if ("IntersectionObserver" in window) {
-    const mb = $("mbar"), form = $("f"), res = $("rezultat");
-    let fv = false, rv = false;
-    const upd = () => mb.classList.toggle("show", fv && !rv);
-    new IntersectionObserver(e => { e.forEach(x => { if (x.target === form) fv = x.isIntersecting; else rv = x.isIntersecting; }); upd(); }, {threshold: 0}).observe(form);
-    new IntersectionObserver(e => { rv = e[0].isIntersecting; upd(); }, {threshold: .15}).observe(res);
-  }
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "15998a3c54eb44949d6c06341c9df3aa"}'></script>
